@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | The Golden Legacy</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("goldenLegacyTheme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Unable to read the saved theme preference.", error);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Lora:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="sample.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body id="page-about">
+    <!-- Header and Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="home.html" class="logo"
+          >THE <span class="logo-accent">GOLDEN</span> LEGACY</a
+        >
+
+        <!-- This button opens the small-screen navigation; aria-expanded reports its state. -->
+        <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <!-- The navbar contains the main page links; JavaScript opens it on small screens. -->
+        <nav class="navbar" aria-label="Main navigation">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="shop.html" class="nav-link">Shop</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="about.html" class="nav-link active">About</a>
+        </nav>
+
+        <!-- JavaScript adds the light/dark theme button inside this icon group. -->
+        <div class="header-icons">
+          <a href="cart.html" class="icon" aria-label="Shopping cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </a>
+
+          <a href="login.html" class="icon" aria-label="Login">
+            <i class="fa-solid fa-user"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="about-main">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="container about-hero-inner">
+          <div class="about-story about-reveal">
+            <p class="about-eyebrow">The Golden Legacy · A point of view</p>
+            <h1 class="about-title" id="about-title">
+              Luxury, <span>considered.</span>
+            </h1>
+            <p class="about-lead">
+              The Golden Legacy is an educational e-commerce concept exploring
+              how a luxury collection can be presented with clarity and
+              restraint.
+            </p>
+            <p class="about-description">
+              Watches, apparel, and fragrance come together in one visual world,
+              guided by thoughtful design, craftsmanship, and the details that
+              give an object its character. Here, luxury is less about excess
+              and more about attention: to proportion, material, and the
+              experience of choosing.
+            </p>
+            <a href="shop.html" class="btn-primary about-cta"
+              >Explore the collection</a
+            >
+          </div>
+
+          <figure class="about-visual about-reveal">
+            <div class="about-image-frame">
+              <img
+                class="about-image"
+                src="images/about-brand.png"
+                alt="The Golden Legacy logo and the tagline Where Legacy Meets Style in gold on a black background."
+                decoding="async"
+              />
+            </div>
+            <figcaption class="about-image-caption">
+              <span>Form · Detail · Intention</span>
+              <span class="about-image-index" aria-hidden="true">01</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="container about-principles"
+        aria-labelledby="about-principles-title"
+      >
+        <div class="about-section-heading about-reveal">
+          <p class="about-eyebrow">The collection philosophy</p>
+          <h2 id="about-principles-title">A quieter kind of distinction</h2>
+          <p>
+            Four ideas shape the way this project brings its collection to life.
+          </p>
+        </div>
+
+        <div class="about-principles-grid">
+          <article class="about-principle about-reveal">
+            <span class="about-principle-number" aria-hidden="true">01</span>
+            <div class="about-principle-icon" aria-hidden="true">
+              <i class="fa-regular fa-eye"></i>
+            </div>
+            <h3>Attention to detail</h3>
+            <p>Material, proportion, and finishing reward a closer look.</p>
+          </article>
+
+          <article class="about-principle about-reveal">
+            <span class="about-principle-number" aria-hidden="true">02</span>
+            <div class="about-principle-icon" aria-hidden="true">
+              <i class="fa-regular fa-gem"></i>
+            </div>
+            <h3>Enduring design</h3>
+            <p>
+              We are drawn to thoughtful forms that feel considered beyond a
+              passing trend.
+            </p>
+          </article>
+
+          <article class="about-principle about-reveal">
+            <span class="about-principle-number" aria-hidden="true">03</span>
+            <div class="about-principle-icon" aria-hidden="true">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3>Intentional curation</h3>
+            <p>
+              Distinct categories meet in a shared visual language of
+              refinement.
+            </p>
+          </article>
+
+          <article class="about-principle about-reveal">
+            <span class="about-principle-number" aria-hidden="true">04</span>
+            <div class="about-principle-icon" aria-hidden="true">
+              <i class="fa-solid fa-minus"></i>
+            </div>
+            <h3>Room to appreciate</h3>
+            <p>
+              A calm presentation keeps the object and its character in focus.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-note">
+        <div class="container">
+          <div class="about-note-inner about-reveal">
+            <p class="about-eyebrow">A design study</p>
+            <h2>Considered in every detail.</h2>
+            <p>
+              The Golden Legacy is an educational project. Its collection and
+              brand story are illustrative, not claims about a real retailer or
+              product guarantees.
+            </p>
+            <a href="shop.html" class="btn-secondary about-note-link"
+              >Discover the collection</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer"></footer>
+  </body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | The Golden Legacy</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("goldenLegacyTheme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Unable to read the saved theme preference.", error);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Lora:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="sample.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body id="page-contact">
+    <!-- Header and Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="home.html" class="logo"
+          >THE <span class="logo-accent">GOLDEN</span> LEGACY</a
+        >
+
+        <!-- This button opens the small-screen navigation; aria-expanded reports its state. -->
+        <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <!-- The navbar contains the main page links; JavaScript opens it on small screens. -->
+        <nav class="navbar" aria-label="Main navigation">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="shop.html" class="nav-link">Shop</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <!-- JavaScript adds the light/dark theme button inside this icon group. -->
+        <div class="header-icons">
+          <a href="cart.html" class="icon" aria-label="Shopping cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </a>
+
+          <a href="login.html" class="icon" aria-label="Login">
+            <i class="fa-solid fa-user"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container contact-main">
+      <section class="contact-intro" aria-labelledby="contact-title">
+        <p class="contact-eyebrow">The Golden Legacy · Contact</p>
+        <h1 class="contact-heading" id="contact-title">
+          A conversation, <span>thoughtfully begun.</span>
+        </h1>
+        <p class="contact-subtext">
+          Have a question? Send us a message using the form below.
+        </p>
+      </section>
+
+      <section
+        class="contact-section"
+        aria-label="Contact details and message form"
+      >
+        <div class="contact-info">
+          <div class="contact-info-heading">
+            <p class="contact-eyebrow">Get in touch</p>
+            <h2>A study in thoughtful communication.</h2>
+            <p>
+              The address, email, and phone details below are illustrative
+              sample content.
+            </p>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <h3>Sample Address</h3>
+              <p>221 Fifth Avenue, New York, NY 10001</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+              <h3>Sample Email</h3>
+              <p>
+                <a
+                  href="mailto:rajsondagar11@gmail.com"
+                  style="color: inherit; text-decoration: none"
+                  >rajsondagar11@gmail.com</a
+                >
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div>
+              <h3>Sample Phone</h3>
+              <p>+1 (212) 555-0198</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-box">
+          <p class="contact-eyebrow">Write to us</p>
+          <h2>Send a Message</h2>
+
+          <!-- Required fields are checked by JavaScript before a Gmail draft is prepared. -->
+          <form id="contact-form" method="post" novalidate>
+            <div class="contact-field">
+              <label for="contact-name">Full Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                placeholder="Your full name"
+                autocomplete="name"
+                maxlength="120"
+                required
+              />
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-email">Email Address</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                maxlength="254"
+                required
+              />
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-subject">Subject</label>
+              <input
+                type="text"
+                id="contact-subject"
+                name="subject"
+                placeholder="What can we help with?"
+                maxlength="160"
+                required
+              />
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Write your message here..."
+                rows="6"
+                maxlength="5000"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary contact-submit">
+              Send Message
+            </button>
+            <p
+              class="contact-status"
+              id="contact-status"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              hidden
+            ></p>
+            <p class="contact-demo-note">
+              Gmail Compose will open with your message prepared. Press Send in
+              Gmail to deliver it.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer"></footer>
+  </body>
+</html>

@@ -1,0 +1,1111 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop | The Golden Legacy</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("goldenLegacyTheme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Unable to read the saved theme preference.", error);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Lora:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="sample.css" />
+    <script src="script.js" defer></script>
+    <script src="products.js" defer></script>
+  </head>
+
+  <body id="page-shop">
+    <!-- Header and Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="home.html" class="logo"
+          >THE <span class="logo-accent">GOLDEN</span> LEGACY</a
+        >
+        <!-- This button opens the small-screen navigation; aria-expanded reports its state. -->
+        <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <!-- The navbar contains the main page links; JavaScript opens it on small screens. -->
+        <nav class="navbar" aria-label="Main navigation">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="shop.html" class="nav-link active">Shop</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+        <!-- JavaScript adds the light/dark theme button inside this icon group. -->
+        <div class="header-icons">
+          <a href="#site-search" class="icon" aria-label="Open search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+
+          <a href="cart.html" class="icon" aria-label="Shopping cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </a>
+
+          <a href="login.html" class="icon" aria-label="Login">
+            <i class="fa-solid fa-user"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+    <!-- Main Shop Content -->
+    <!-- The search form sends a query to the shop page; JavaScript filters products as you type. -->
+    <div id="site-search" class="search-box">
+      <div class="container search-box-inner">
+        <form action="shop.html" method="get" class="search-form">
+          <input
+            type="search"
+            name="q"
+            class="search-input"
+            placeholder="Search for products..."
+          />
+          <button type="submit" class="search-submit" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+        <a href="#" class="search-close" aria-label="Close search">&times;</a>
+      </div>
+    </div>
+
+    <main class="container">
+      <!-- Shop Introduction -->
+      <section class="shop-intro">
+        <p class="collection-label">THE COLLECTION</p>
+        <h1 class="page-title">
+          Discover <span class="logo-accent">Timeless Luxury</span>
+        </h1>
+        <p class="shop-subtext">
+          Each piece is chosen for its craftsmanship, heritage, and enduring
+          design.
+        </p>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- Category and Price Filters -->
+      <div class="shop-body">
+        <aside class="sidebar" aria-label="Shop filters">
+          <div class="sidebar-scroll-content">
+            <div class="sidebar-heading">
+              <div>
+                <p class="sidebar-eyebrow">THE COLLECTION</p>
+                <p class="sidebar-caption">Refine your selection</p>
+              </div>
+              <button class="clear-filters" type="button" hidden>
+                Clear All
+              </button>
+            </div>
+
+            <section class="filter-group" data-filter-group>
+              <h3>
+                <button
+                  class="filter-toggle"
+                  type="button"
+                  aria-expanded="true"
+                  aria-controls="category-filter-panel"
+                >
+                  <span>Category</span>
+                  <i
+                    class="fa-solid fa-chevron-down filter-chevron"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </h3>
+              <div class="filter-panel" id="category-filter-panel">
+                <div class="filter-panel-inner">
+                  <div class="category-options">
+                    <label class="filter-option is-selected">
+                      <input
+                        class="category-filter"
+                        type="checkbox"
+                        value="all"
+                        checked
+                      />
+                      <span class="filter-option-label">All Categories</span>
+                      <span
+                        class="filter-option-count"
+                        data-category-count="all"
+                        >30</span
+                      >
+                    </label>
+                    <label class="filter-option">
+                      <input
+                        class="category-filter"
+                        type="checkbox"
+                        value="Signature"
+                      />
+                      <span class="filter-option-label">Signature</span>
+                      <span
+                        class="filter-option-count"
+                        data-category-count="Signature"
+                        >3</span
+                      >
+                    </label>
+                    <label class="filter-option">
+                      <input
+                        class="category-filter"
+                        type="checkbox"
+                        value="Watches"
+                      />
+                      <span class="filter-option-label">Watches</span>
+                      <span
+                        class="filter-option-count"
+                        data-category-count="Watches"
+                        >9</span
+                      >
+                    </label>
+                    <label class="filter-option">
+                      <input
+                        class="category-filter"
+                        type="checkbox"
+                        value="Apparel"
+                      />
+                      <span class="filter-option-label">Apparel</span>
+                      <span
+                        class="filter-option-count"
+                        data-category-count="Apparel"
+                        >9</span
+                      >
+                    </label>
+                    <label class="filter-option">
+                      <input
+                        class="category-filter"
+                        type="checkbox"
+                        value="Perfumes"
+                      />
+                      <span class="filter-option-label">Perfumes</span>
+                      <span
+                        class="filter-option-count"
+                        data-category-count="Perfumes"
+                        >9</span
+                      >
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="filter-group" data-filter-group>
+              <h3>
+                <button
+                  class="filter-toggle"
+                  type="button"
+                  aria-expanded="true"
+                  aria-controls="price-filter-panel"
+                >
+                  <span>Price Range</span>
+                  <i
+                    class="fa-solid fa-chevron-down filter-chevron"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </h3>
+              <div class="filter-panel" id="price-filter-panel">
+                <div class="filter-panel-inner">
+                  <div class="price-range-values">
+                    <label for="price-min"
+                      >From
+                      <output id="price-min-value" for="price-min"
+                        >$0</output
+                      ></label
+                    >
+                    <label for="price-max"
+                      >To
+                      <output id="price-max-value" for="price-max"
+                        >$250,000</output
+                      ></label
+                    >
+                  </div>
+                  <div class="price-slider-stack">
+                    <div class="price-range-track" aria-hidden="true"></div>
+                    <input
+                      class="price-slider price-min"
+                      id="price-min"
+                      type="range"
+                      min="0"
+                      max="250000"
+                      step="1"
+                      value="0"
+                      aria-label="Minimum price"
+                    />
+                    <input
+                      class="price-slider price-max"
+                      id="price-max"
+                      type="range"
+                      min="0"
+                      max="250000"
+                      step="1"
+                      value="250000"
+                      aria-label="Maximum price"
+                    />
+                  </div>
+                  <div
+                    class="price-presets"
+                    role="group"
+                    aria-label="Popular price ranges"
+                  >
+                    <button
+                      class="price-preset"
+                      type="button"
+                      data-min="0"
+                      data-max="250000"
+                      aria-pressed="true"
+                    >
+                      All Prices
+                    </button>
+                    <button
+                      class="price-preset"
+                      type="button"
+                      data-min="0"
+                      data-max="999"
+                      aria-pressed="false"
+                    >
+                      Under $1,000
+                    </button>
+                    <button
+                      class="price-preset"
+                      type="button"
+                      data-min="1000"
+                      data-max="15000"
+                      aria-pressed="false"
+                    >
+                      $1,000–$15,000
+                    </button>
+                    <button
+                      class="price-preset"
+                      type="button"
+                      data-min="15001"
+                      data-max="250000"
+                      aria-pressed="false"
+                    >
+                      Over $15,000
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="filter-group" data-filter-group>
+              <h3>
+                <button
+                  class="filter-toggle"
+                  type="button"
+                  aria-expanded="true"
+                  aria-controls="sort-filter-panel"
+                >
+                  <span>Sort By</span>
+                  <i
+                    class="fa-solid fa-chevron-down filter-chevron"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </h3>
+              <div class="filter-panel" id="sort-filter-panel">
+                <div class="filter-panel-inner">
+                  <select
+                    id="sort-price"
+                    class="sort-price"
+                    aria-label="Sort products by price"
+                  >
+                    <option value="default">Default Sorting</option>
+                    <option value="price-low-high">Price: Low to High</option>
+                    <option value="price-high-low">Price: High to Low</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <div class="shop-content">
+          <div class="shop-results-bar">
+            <p
+              class="shop-product-count"
+              id="shop-product-count"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <!-- Signature Collection -->
+          <section class="limited-section">
+            <h2 class="section-title">Signature Collection</h2>
+            <div class="limited-grid">
+              <div class="limited-card">
+                <a href="product_detail.html?id=1">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://sothebys-com.brightspotcdn.com/dims4/default/dbc8e27/2147483647/strip/true/crop/2500x3333+0+0/resize/1125x1500!/quality/90/?url=http%3A%2F%2Fsothebys-brightspot.s3.amazonaws.com%2Fdotcom%2F43%2Fef%2Fb9beaf2145c696ed1d9cdb0fdfc7%2Fhk1626-ddfjw-t2-en.jpg"
+                      alt="Patek Philip Nautilus"
+                    />
+                    <span class="price-tag">$100000+</span>
+                  </div>
+                  <h3 class="product-name">Patek Philip Nautilus</h3>
+                  <p class="product-price">$115,000</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="1"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="limited-card">
+                <a href="product_detail.html?id=2">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/474x/e5/82/fd/e582fda2144dbdd28a1433b1e0959f00.jpg"
+                      alt="Loro Piana-The Lotus flower jacket"
+                    />
+                    <span class="price-tag">$5000+</span>
+                  </div>
+                  <h3 class="product-name">
+                    Loro Piana-The Lotus flower jacket
+                  </h3>
+                  <p class="product-price">$8,500</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="2"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="limited-card">
+                <a href="product_detail.html?id=3">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCfKNrs45BG9ZPOmyMV-ig9p_MeeSqwd6XjvyEcykHgw&s=10"
+                      alt="Xerjoff-Alexandria II Perfume"
+                    />
+                    <span class="price-tag">$500 - $1000</span>
+                  </div>
+                  <h3 class="product-name">Xerjoff-Alexandria II Perfume</h3>
+                  <p class="product-price">$650</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="3"
+                >
+                  Quick View
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Watches Collection -->
+          <section class="category-section">
+            <h2 class="section-title">Watches</h2>
+            <div class="product-columns">
+              <div class="product-card">
+                <a href="product_detail.html?id=4">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://watchesbysjx.com/wp-content/uploads/2023/03/Rolex-Cosmograph-Daytona-platinum-full-shot.jpg"
+                      alt="Rolex Daytona"
+                    />
+                    <span class="price-tag">$10000+</span>
+                  </div>
+                  <h3 class="product-name">Rolex Daytona</h3>
+                  <p class="product-price">$38,000</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="4"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card">
+                <a href="product_detail.html?id=5">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="images/audemars-piguet-royal-oak-frosted-gold-1-watches-news.jpg"
+                      alt="Audemars Piguet"
+                    />
+                    <span class="price-tag">$10000+</span>
+                  </div>
+                  <h3 class="product-name">Audemars Piguet</h3>
+                  <p class="product-price">$45,000</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="5"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card">
+                <a href="product_detail.html?id=6">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1zR3mlFzO0jwAJ03WbQhDIdSTRnej-USomq7eT0AUYw&s=10"
+                      alt="Richard Mille"
+                    />
+                    <span class="price-tag">$200000+</span>
+                  </div>
+                  <h3 class="product-name">Richard Mille</h3>
+                  <p class="product-price">$250,000</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="6"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card">
+                <a href="product_detail.html?id=7">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGDLrp7x2vWBBu28SB78mI1ZXWojBqTXwAAjW4PsteIg&s=10"
+                      alt="Hublot Big Bang"
+                    />
+                    <span class="price-tag"> $10000+</span>
+                  </div>
+                  <h3 class="product-name">Hublot Big Bang</h3>
+                  <p class="product-price">$11,500</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="7"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card">
+                <a href="product_detail.html?id=8">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://cdn.pixabay.com/photo/2023/01/07/11/21/g-shock-7703039_1280.jpg"
+                      alt="Casio G-Shock"
+                    />
+                    <span class="price-tag">$100+</span>
+                  </div>
+                  <h3 class="product-name">Casio G-Shock</h3>
+                  <p class="product-price">$120</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="8"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card">
+                <a href="product_detail.html?id=9">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSETMHnbboH3QKDuJbjZ2BMrzsYvIKS0a8EbjvPOzmbzw&s=10"
+                      alt="Omega Speedmaster"
+                    />
+                    <span class="price-tag">$5000+</span>
+                  </div>
+                  <h3 class="product-name">Omega Speedmaster</h3>
+                  <p class="product-price">$6,800</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="9"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card">
+                <a href="product_detail.html?id=10">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://cdn1.ethoswatches.com/media/catalog/product/cache/2a50063f4776979c2a938462c3a0aee4/t/u/tudor-black-bay-m7939g1a0nru-0003-hover.jpg"
+                      alt="Tudor-Black Bay"
+                    />
+                    <span class="price-tag">$2000+</span>
+                  </div>
+                  <h3 class="product-name">Tudor-Black Bay</h3>
+                  <p class="product-price">$4,200</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="10"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card">
+                <a href="product_detail.html?id=11">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAm_iLCByGmbmd6QWwSbj4O30y0z2GNIRd6R7alGA6fF2EyzE-ST-7ivdX&s=10"
+                      alt="cartier Santos"
+                    />
+                    <span class="price-tag">$5000+</span>
+                  </div>
+                  <h3 class="product-name">cartier Santos</h3>
+                  <p class="product-price">$7,500</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="11"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card">
+                <a href="product_detail.html?id=12">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe-LO3vCBKcL8w6WxIyMB9tkFZjDGuKRBCx9X-tF0lPAjPz-5XletvUMJx&s=10"
+                      alt="Jaeger-LeCoultre Reverso"
+                    />
+                    <span class="price-tag">$5000+</span>
+                  </div>
+                  <h3 class="product-name">Jaeger-LeCoultre Reverso</h3>
+                  <p class="product-price">$8,000</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="12"
+                >
+                  Quick View
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Apparel Collection -->
+          <section class="category-section">
+            <h2 class="section-title">Apparel</h2>
+            <div class="product-columns">
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=13">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/736x/5b/7a/f4/5b7af4f3f14418f2bf1055b36d2c764e.jpg"
+                      alt="Gucci-Heritage Web Polo"
+                    />
+                    <span class="price-tag">$500 - $1000</span>
+                  </div>
+                  <h3 class="product-name">Gucci-Heritage Web Polo</h3>
+                  <p class="product-price">$750</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="13"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=14">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyn-Ci-GgwFko2K_QDFfQTAtyFfASmSnPU1gVxdF15OzGnEiRU4AN20LAz&s=10"
+                      alt="Dior Men"
+                    />
+                    <span class="price-tag">Under $2000+</span>
+                  </div>
+                  <h3 class="product-name">Dior Men</h3>
+                  <p class="product-price">$4,200</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="14"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=15">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/736x/58/38/31/583831b89c84b7badc66ad4f76dfbe67.jpg"
+                      alt="Tom Ford-Cotton Polo"
+                    />
+                    <span class="price-tag">Under $500+</span>
+                  </div>
+                  <h3 class="product-name">Tom Ford-Cotton Polo</h3>
+                  <p class="product-price">$650</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="15"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=16">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/736x/43/8b/31/438b31c4b2a6728501310bbef8607033.jpg"
+                      alt="Prada-Triangle logo T-shirt"
+                    />
+                    <span class="price-tag">$500 - $1000</span>
+                  </div>
+                  <h3 class="product-name">Prada-Triangle logo T-shirt</h3>
+                  <p class="product-price">$850</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="16"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=17">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScoc-Xgag87ZyWkQzxjomRyXNlRYChDW_kxmzT3BH6qw&s=10"
+                      alt="Saint Laurent-Silk Shirt"
+                    />
+                    <span class="price-tag"> $1000+</span>
+                  </div>
+                  <h3 class="product-name">Saint Laurent-Silk Shirt</h3>
+                  <p class="product-price">$1250</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="17"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=18">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLUdiCoVbnaRmK31TzTHRwy9Kja2MYMocnEvD369mCA&s=10"
+                      alt="Charvet Tie"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">Charvet Tie</h3>
+                  <p class="product-price">$280</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="18"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=19">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/236x/80/a0/5f/80a05f2517f16c4c9cb91325755a6a66.jpg"
+                      alt="Louis Vuitton Belt"
+                    />
+                    <span class="price-tag"> $500-$1000</span>
+                  </div>
+                  <h3 class="product-name">Louis Vuitton Belt</h3>
+                  <p class="product-price">$680</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="19"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=20">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT40e1w2_KLgirIdMZU8dq8jGhvLA7GpszyzX1NnVXL5Q&s=10"
+                      alt="Tom Ford- Sweater"
+                    />
+                    <span class="price-tag">$1500+</span>
+                  </div>
+                  <h3 class="product-name">Tom Ford- Sweater</h3>
+                  <p class="product-price">$1,600</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="20"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card clothing-card">
+                <a href="product_detail.html?id=21">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/236x/5a/4e/a7/5a4ea76d6b05689a94fd0c7ade17c8fe.jpg"
+                      alt="Saint Laurent Blazer"
+                    />
+                    <span class="price-tag">$2000+</span>
+                  </div>
+                  <h3 class="product-name">Saint Laurent Blazer</h3>
+                  <p class="product-price">$2,900</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="21"
+                >
+                  Quick View
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Perfumes Collection -->
+          <section class="category-section">
+            <h2 class="section-title">Perfumes</h2>
+            <div class="product-columns">
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=22">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrWZn8o6mJXCcYHiwlvK_Eh6EqdUceBtpfkh6yEnOrNA&s=10"
+                      alt="Tom Ford_Oud Wood"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">Tom Ford_Oud Wood</h3>
+                  <p class="product-price">$345</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="22"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=23">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/474x/c6/af/80/c6af802a5f79c33bb7f98ce19bcab56b.jpg"
+                      alt="Creed-Aventus Perfume"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">Creed-Aventus Perfume</h3>
+                  <p class="product-price">$495</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="23"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=24">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/236x/3c/57/be/3c57be2491c05ad01aa9deedfcd9a22c.jpg"
+                      alt="Chanel Les Exclusifs-Sycomore"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">Chanel Les Exclusifs-Sycomore</h3>
+                  <p class="product-price">$400</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="24"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=25">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/736x/2a/35/dc/2a35dc883eb5e91283462fa08b0eecb9.jpg"
+                      alt="Kilian Paris"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">Kilian Paris</h3>
+                  <p class="product-price">$250</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="25"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=26">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/736x/ee/43/b0/ee43b0c66a4380212f3360af06948889.jpg"
+                      alt="Parfums de Marly-Layton"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">Parfums de Marly-Layton</h3>
+                  <p class="product-price">$350</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="26"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=27">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/564x/f9/81/6b/f9816b76129bc1bb12c26e3dc69315f0.jpg"
+                      alt="Clive Christian P"
+                    />
+                    <span class="price-tag">$500-$1000</span>
+                  </div>
+                  <h3 class="product-name">Clive Christian P</h3>
+                  <p class="product-price">$750</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="27"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=28">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://i.pinimg.com/474x/c6/f0/2f/c6f02f3bfa8cbe2e844ee9286945ff61.jpg"
+                      alt="Louis Vuitton-Ombre Nomade Reserve"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">
+                    Louis Vuitton-Ombre Nomade Reserve
+                  </h3>
+                  <p class="product-price">$430</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="28"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=29">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ3ngG8ia_AZ0eBke-vv5vowbG2Q9izmgkBkGwuGb1WZLaT1SbDZ_QKPpM&s=10"
+                      alt="Amouage-Reflection Man"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">Amouage-Reflection Man</h3>
+                  <p class="product-price">$360</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="29"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <div class="product-card perfume-card">
+                <a href="product_detail.html?id=30">
+                  <div class="image-wrap">
+                    <img
+                      class="product-image"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS83PofoUCGQqdsXdFIDPnQhYFwbfCbDP_-7w8Vle7Bjnb19PdpTWFOxQ86&s=10"
+                      alt="Penhaligon's-The Tragedy of Lord George"
+                    />
+                    <span class="price-tag">Under $500</span>
+                  </div>
+                  <h3 class="product-name">
+                    Penhaligon's-The Tragedy of Lord George
+                  </h3>
+                  <p class="product-price">$310</p>
+                </a>
+                <button class="add-cart-btn" type="button">Add Cart</button>
+                <button
+                  class="quick-view-btn"
+                  type="button"
+                  data-product-id="30"
+                >
+                  Quick View
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Quick View Modal -->
+    <div
+      class="quick-view-modal"
+      id="quick-view-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quick-view-name"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="quick-view-dialog">
+        <div class="quick-view-image-wrap">
+          <img
+            class="quick-view-image"
+            id="quick-view-image"
+            alt="Product image"
+          />
+        </div>
+
+        <div class="quick-view-content">
+          <button
+            class="quick-view-close"
+            id="quick-view-close"
+            type="button"
+            aria-label="Close Quick View"
+          >
+            &times;
+          </button>
+          <p class="quick-view-eyebrow">THE GOLDEN LEGACY</p>
+          <h2 class="quick-view-name" id="quick-view-name">Product Name</h2>
+          <p class="quick-view-price" id="quick-view-price"></p>
+          <p class="quick-view-description" id="quick-view-description">
+            Product description
+          </p>
+          <a
+            class="quick-view-details btn-primary"
+            id="quick-view-details"
+            href="product_detail.html?id=1"
+            >View Details</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer" aria-label="Site footer"></footer>
+  </body>
+</html>

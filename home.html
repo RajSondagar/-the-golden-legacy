@@ -1,0 +1,173 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Golden Legacy | Watches, Apparel & Fragrance</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("goldenLegacyTheme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Unable to read the saved theme preference.", error);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Lora:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="sample.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body id="page-home"> 
+    <!-- Header and Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="home.html" class="logo"
+          >THE <span class="logo-accent">GOLDEN</span> LEGACY</a
+        >
+
+        <!-- This button opens the small-screen navigation; aria-expanded reports its state. -->
+        <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <!-- The navbar contains the main page links; JavaScript opens it on small screens. -->
+        <nav class="navbar" aria-label="Main navigation">
+          <a href="home.html" class="nav-link active">Home</a>
+          <a href="shop.html" class="nav-link">Shop</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <!-- JavaScript adds the light/dark theme button inside this icon group. -->
+        <div class="header-icons">
+          <a href="cart.html" class="icon" aria-label="Shopping cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </a>
+
+          <a href="login.html" class="icon" aria-label="Login">
+            <i class="fa-solid fa-user"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src="golden_legacy_final_with_audio.mp4" type="video/mp4" />
+        </video>
+        <button
+          class="hero-sound-toggle"
+          type="button"
+          aria-label="Enable video sound"
+          aria-pressed="false"
+        >
+          Enable sound
+        </button>
+        <div class="hero-content">
+          <a href="shop.html" class="btn-primary">Shop Now</a>
+        </div>
+      </section>
+
+      <!-- Shop by Category -->
+      <section class="categories container">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="category-grid">
+          <a href="shop.html?category=Watches" class="category-card">
+            <img
+              class="category-image"
+              src="https://images.pexels.com/photos/19810831/pexels-photo-19810831/free-photo-of-close-up-of-wristwatch.jpeg"
+              alt="Watches category"
+            />
+            <h3>Watches</h3>
+          </a>
+
+          <a href="shop.html?category=Apparel" class="category-card">
+            <img
+              class="category-image"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTEHVzVAKk5hX3uAqVFsnXX0XVwFuYXKutzgrIuLto2A&s=10"
+              alt="Clothing category"
+            />
+            <h3>Apparel</h3>
+          </a>
+
+          <a href="shop.html?category=Perfumes" class="category-card">
+            <img
+              class="category-image"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnXnXY4L3enNAk_guezyuqMs7OtPR0AkBO_S9mjpjVBw&s=10"
+              alt="Perfumes category"
+            />
+            <h3>Perfumes</h3>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Collection -->
+      <section class="featured-products container">
+        <h2 class="section-title">Featured Collection</h2>
+        <div class="product-grid">
+          <a href="product_detail.html?id=1" class="product-card">
+            <img
+              class="product-image"
+              src="https://sothebys-com.brightspotcdn.com/dims4/default/dbc8e27/2147483647/strip/true/crop/2500x3333+0+0/resize/1125x1500!/quality/90/?url=http%3A%2F%2Fsothebys-brightspot.s3.amazonaws.com%2Fdotcom%2F43%2Fef%2Fb9beaf2145c696ed1d9cdb0fdfc7%2Fhk1626-ddfjw-t2-en.jpg"
+              alt="Patek Philip Nautilus"
+            />
+            <h3 class="product-name">Patek Philip Nautilus</h3>
+            <p class="product-price">$115,000</p>
+          </a>
+
+          <a href="product_detail.html?id=2" class="product-card">
+            <img
+              class="product-image"
+              src="https://i.pinimg.com/474x/e5/82/fd/e582fda2144dbdd28a1433b1e0959f00.jpg"
+              alt="Loro Piana-The Lotus flower jacket"
+            />
+            <h3 class="product-name">Loro Piana-The Lotus flower jacket</h3>
+            <p class="product-price">$8,500</p>
+          </a>
+
+          <a href="product_detail.html?id=3" class="product-card">
+            <img
+              class="product-image"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCfKNrs45BG9ZPOmyMV-ig9p_MeeSqwd6XjvyEcykHgw&s=10"
+              alt="Xerjoff-Alexandria II Perfume"
+            />
+            <h3 class="product-name">Xerjoff-Alexandria II Perfume</h3>
+            <p class="product-price">$650</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Brand Story -->
+      <section class="brand-teaser">
+        <div class="container">
+          <h2>Crafted to Last a Lifetime</h2>
+          <p>
+            Every piece in our collection is chosen for its quality, heritage,
+            and timeless design.
+          </p>
+          <a href="about.html" class="btn-secondary">Our Story</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer"></footer>
+  </body>
+</html>

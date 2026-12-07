@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | The Golden Legacy</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("goldenLegacyTheme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Unable to read the saved theme preference.", error);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Lora:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="sample.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body id="page-login">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="home.html" class="logo"
+          >THE <span class="logo-accent">GOLDEN</span> LEGACY</a
+        >
+        <!-- This button opens the small-screen navigation; aria-expanded reports its state. -->
+        <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <!-- The navbar contains the main page links; JavaScript opens it on small screens. -->
+        <nav class="navbar" aria-label="Main navigation">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="shop.html" class="nav-link">Shop</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+        <!-- JavaScript adds the light/dark theme button inside this icon group. -->
+        <div class="header-icons">
+          <a href="cart.html" class="icon" aria-label="Shopping cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </a>
+          <a href="login.html" class="icon" aria-label="Login">
+            <i class="fa-solid fa-user"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="auth-section">
+        <div class="auth-box">
+          <h1 class="auth-heading" id="auth-heading">Welcome</h1>
+          <p class="auth-subtext" id="auth-subtext">Sign in to your account</p>
+          <p
+            class="auth-message"
+            id="auth-message"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+          <p class="auth-welcome" id="auth-welcome" role="status" hidden></p>
+
+          <!-- These forms use IDs to connect fields with JavaScript validation and messages. -->
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+              <p
+                class="field-error"
+                id="login-email-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  aria-controls="login-password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <i
+                    class="password-toggle-icon fa-solid fa-eye-slash"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </div>
+              <p
+                class="field-error"
+                id="login-password-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <button type="submit" class="btn-primary auth-submit">Login</button>
+            <p class="auth-switch">
+              Don't have an account?
+              <a href="#register" class="form-link" data-auth-view="register"
+                >Register</a
+              >
+            </p>
+          </form>
+
+          <!-- Registration fields are checked before the demo account is created. -->
+          <form id="registration-form" novalidate hidden>
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input
+                type="text"
+                id="reg-name"
+                name="name"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+              />
+              <p class="field-error" id="reg-name-error" aria-live="polite"></p>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input
+                type="email"
+                id="reg-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+              <p
+                class="field-error"
+                id="reg-email-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="reg-password"
+                  name="password"
+                  placeholder="At least 8 characters"
+                  minlength="8"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  aria-controls="reg-password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <i
+                    class="password-toggle-icon fa-solid fa-eye-slash"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </div>
+              <p
+                class="field-error"
+                id="reg-password-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="form-group">
+              <label for="reg-confirm">Confirm Password</label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="reg-confirm"
+                  name="confirm"
+                  placeholder="Re-enter your password"
+                  minlength="8"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  aria-controls="reg-confirm"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <i
+                    class="password-toggle-icon fa-solid fa-eye-slash"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </div>
+              <p
+                class="field-error"
+                id="reg-confirm-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <button type="submit" class="btn-primary auth-submit">
+              Create Account
+            </button>
+            <p class="auth-switch">
+              Already have an account?
+              <a href="#login" class="form-link" data-auth-view="login"
+                >Login</a
+              >
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
